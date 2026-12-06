@@ -39,8 +39,8 @@ ask() {
 ask_required() { local ans=; while [[ -z $ans ]]; do read -r -p "$1: " ans </dev/tty || die "no input"; done; printf '%s\n' "$ans"; }
 ## refuse_root -> die when running as root (for commands that set up the user's own account)
 refuse_root() { [[ ${EUID:-$(id -u)} -eq 0 ]] && die "do not run this as root"; return 0; }
-## tmpdir -> print a fresh temporary directory that is removed when the script exits
-tmpdir() { local d; d=$(mktemp -d); trap 'rm -rf "'"$d"'"' EXIT; printf '%s\n' "$d"; }
+## tmpdir VAR_NAME -> set a fresh temporary directory to the variable, directory is removed when the script exits
+tmpdir() { [[ -z "$1" ]] && die "variable name as parameter is required"; local d; d=$(mktemp -d); trap 'rm -rf "'"$d"'"' EXIT INT TERM; printf -v "$1" '%s' "$d"; }
 
 ## run_cmd <ns>/<name> [ARGS...] -> run another command as a step of this one (command groups)
 # Locally the step's file is executed as a child process, so its `set -e`, functions and

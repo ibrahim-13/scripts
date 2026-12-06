@@ -191,21 +191,40 @@ function os_setup_bluetooth {
 }
 register_opt os_setup_bluetooth "Setup packages for Bluetooth audio streaming"
 
-function os_font_install_info {
-	print_info "installing nerd font"
-	echo "nerd font is required for showing icons in the terminal"
-	echo "    1. go to https://github.com/ryanoasis/nerd-fonts/releases"
-	echo "    2. download any (or Mononoki) nerd font from the release assets"
-	echo "    3. installing by double clicking or throw system font management app"
-	print_info "installing bangla font"
-	echo "bangla font is required to show complex characters"
-	echo "    1. go to https://www.omicronlab.com/bangla-fonts.html"
-	echo "    2. download Kalpurush font"
-	echo "    3. installing by double clicking or throw system font management app"
+function os_font_install_commitmono_nerdfont {
+	# https://github.com/ryanoasis/nerd-fonts/releases
+	print_info "installing CommitMono nerd font for system"
+	local FONT_URL="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/CommitMono.tar.xz"
+	local FONT_ARCHIVE="$DIR_TMP/CommitMonoNerdFont.tar.xz"
+	local FONT_EXTRACTED="$DIR_TMP/CommitMonoNerdFontExtracted"
+	if command -v curl &> /dev/null
+	then
+		curl -fL -o "$FONT_TMP" "$FONT_URL"
+	elif command -v wget &> /dev/null
+	then
+		wget -O "$FONT_TMP" "$FONT_URL"
+	else
+		print_error "curl or wget not found"
+		return
+	fi
+	if [ ! -f "$FONT_TMP" ]
+	then
+		print_error "failed to download font"
+		return
+	fi
+	echo "extracting font archive files"
+	mkdir -p "$FONT_EXTRACTED"
+	tar --overwrite -xf "$FONT_ARCHIVE" -C "$FONT_EXTRACTED"
+	echo "installing font to /usr/local/share/fonts"
+	sudo mkdir -p /usr/local/share/fonts
+	sudo cp "$FONT_EXTRACTED/CommitMonoNerdFontMono-*.otf" /usr/local/share/fonts/
+	echo "updating font cache"
+	fc-cache -fv
 }
-register_opt os_font_install_info "Print required font information"
+register_opt os_font_install_commitmono_nerdfont "Install CommitMono Nerd Font"
 
 function os_font_install_kalpurush {
+	# https://www.omicronlab.com/bangla-fonts.html
 	local FONT_URL="https://www.omicronlab.com/download/fonts/kalpurush.ttf"
 	local FONT_TMP="$DIR_TMP/Kalpurush-OmicronLab.ttf"
 	print_info "installing kalpurush font system-wide"

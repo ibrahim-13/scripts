@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 set -Eeuo pipefail
@@ -239,12 +238,15 @@ update_managed_block() {
         if [[ "$prepend_if_missing" == "true" && "$starts" -eq 0 ]]; then
             printf '%s\n' "$start_marker"
             cat "$block_file"
+            [[ -s "$block_file" ]] && [[ "$(tail -c 1 "$block_file" | wc -l)" -eq 0 ]] && printf '\n'
             printf '%s\n' "$end_marker"
             cat "$temp_file"
         else
             cat "$temp_file"
-            printf '\n%s\n' "$start_marker"
+            [[ -s "$temp_file" ]] && [[ "$(tail -c 1 "$temp_file" | wc -l)" -eq 0 ]] && printf '\n'
+            printf '%s\n' "$start_marker"
             cat "$block_file"
+            [[ -s "$block_file" ]] && [[ "$(tail -c 1 "$block_file" | wc -l)" -eq 0 ]] && printf '\n'
             printf '%s\n' "$end_marker"
         fi
     } > "$new_file"
@@ -300,8 +302,9 @@ configure_xterm() {
         "! BEGIN ${XTERM_MARKER}" \
         "! END ${XTERM_MARKER}" <<'EOF'
 ! Font
-XTerm*faceName: DejaVu Sans Mono
-XTerm*faceSize: 10
+XTerm*renderFont: true
+XTerm*faceName: CommitMonoNerdFontMono-Regular, DejaVu Sans Mono
+XTerm*faceSize: 11
 
 ! Terminal identification
 XTerm*termName: xterm-256color

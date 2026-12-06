@@ -11,7 +11,7 @@ main() {
   local file= url=
   while (( $# )); do case $1 in -f|--file) file=$2; shift 2 ;; -u|--url) url=$2; shift 2 ;; *) die "usage: run mac/dmg-install -f FILE | -u URL" ;; esac; done
   [[ -n $file || -n $url ]] || die "usage: run mac/dmg-install -f FILE | -u URL"
-  if [[ -z $file ]]; then file=$(tmpdir)/pkg.dmg; dl_to "$file" "$url"; fi
+  if [[ -z $file ]]; then local file=""; tmpdir file; file=$file/pkg.dmg; dl_to "$file" "$url"; fi
   [[ -n ${DRY_RUN:-} ]] && { log "would attach $file and install its .app/.pkg"; return 0; }
   local volume; volume=$(hdiutil attach "$file" -nobrowse | grep Volumes | cut -f 3)
   [[ -n $volume ]] || die "could not mount $file"

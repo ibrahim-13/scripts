@@ -54,7 +54,7 @@ app_rclone() {                          # system-wide: /usr/bin/rclone + man pag
 }
 main() {
   refuse_root; (( $# )) || die "usage: run gh/install NAME...   (known: ${CATALOG[*]})"
-  apps_init; TMP=$(tmpdir)
+  apps_init; tmpdir TMP
   local n; for n in "$@"; do require_known "$n" "${CATALOG[@]}"; log "app: $n"; "app_$n"; done
 }
 run_main "$@"

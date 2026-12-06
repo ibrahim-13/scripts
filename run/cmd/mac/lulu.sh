@@ -11,7 +11,7 @@ main() {
   refuse_root; apps_init
   local created url f; created=$(gh_latest_created_at objective-see LuLu)
   apps_current lulu "$created" && { log "LuLu is up to date ($created)"; return 0; }
-  url=$(gh_asset_url objective-see LuLu 'LuLu_*.dmg'); f=$(tmpdir)/LuLu.dmg
+  url=$(gh_asset_url objective-see LuLu 'LuLu_*.dmg'); local f=""; tmpdir f; f=$f/LuLu.dmg
   dl_to "$f" "$url"
   run_cmd mac/dmg-install -f "$f"
   apps_mark lulu "$created"

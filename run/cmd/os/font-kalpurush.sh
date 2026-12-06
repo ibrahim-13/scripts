@@ -6,7 +6,8 @@
 set -euo pipefail
 source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/loader.sh"; use core dl
 main() {
-  local url=https://www.omicronlab.com/download/fonts/kalpurush.ttf tmp; tmp=$(tmpdir)
+	# https://www.omicronlab.com/bangla-fonts.html
+  local url=https://www.omicronlab.com/download/fonts/kalpurush.ttf tmp; tmpdir tmp
   log "downloading Kalpurush"; dl_to "$tmp/Kalpurush-OmicronLab.ttf" "$url"
   [[ -n ${DRY_RUN:-} ]] && { log "would copy to /usr/local/share/fonts and run fc-cache"; return 0; }
   [[ -f $tmp/Kalpurush-OmicronLab.ttf ]] || die "failed to download font"
