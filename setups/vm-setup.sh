@@ -193,6 +193,11 @@ if prompt_confirmation "install rpmfution repository and ffmpeg?" $ARG_CONFIRM; 
   print_info "ffmpeg installed"
 fi
 
+if prompt_confirmation "install httrack?" $ARG_CONFIRM; then
+    print_info "installing httrack"
+    sudo dnf install httrack -y
+fi
+
 if prompt_confirmation "install ghostty?" $ARG_CONFIRM; then
     print_info "installing ghostty"
     if dnf copr list | grep -qF "scottames/ghostty"; then
