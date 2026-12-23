@@ -313,7 +313,27 @@ function system_setup_rpm_fusion_packages {
 	then
 		sudo dnf install akmod-nvidia # rhel/centos users can use kmod-nvidia instead
 		sudo dnf mark user akmod-nvidia
+        if prompt_confirmation "install nvidia cuda/nvdec/nvenc drivers?"
+        then
+            sudo dnf install xorg-x11-drv-nvidia-cuda #optional for cuda/nvdec/nvenc support
+        fi
 		sudo modinfo -F version nvidia
+        echo "After the RPM transaction ends, please remember to wait until the kmod has been built. This can take up to 5 minutes on some systems."
+	else
+		echo "skipping nvidia drivers"
+	fi
+
+    if prompt_confirmation "install nvidia drivers for gtx 10 series (pascal): akmod-nvidia-580xx?"
+	then
+		dnf update -y
+        sudo dnf install xorg-x11-drv-nvidia-580xx akmod-nvidia-580xx
+        if prompt_confirmation "install nvidia cudacuda/nvdec/nvenc drivers 12.x (pascal)?"
+        then
+            sudo dnf install xorg-x11-drv-nvidia-580xx-cuda #optional for cuda up to 12.x support
+            echo "nvcc and other binaries are located at /usr/local/cuda-12.9/bin/"
+        fi
+        sudo modinfo -F version nvidia
+        echo "After the RPM transaction ends, please remember to wait until the kmod has been built. This can take up to 5 minutes on some systems."
 	else
 		echo "skipping nvidia drivers"
 	fi

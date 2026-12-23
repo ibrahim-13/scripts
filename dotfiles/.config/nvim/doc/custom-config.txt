@@ -77,6 +77,9 @@ Modes
 - `:resize <N>`             Line height
 - `:vertical resize <N>`    Width (character)
 
+- `:term`    n     Open terminal, use i, I, a, A, v, y etc.
+- `<ESC>`    n     Go back to normal mode from terminal (alt to <C-\><C-N>)
+
 telescope.nvim
 - `<LEADER>ff`    n     Fuzzy find files
 - `<LEADER>fg`    n     Fuzzy live grep files
@@ -93,7 +96,9 @@ hop.nvim
 Tabs
 - `gt`            n     Go to next tab, can use `3gt` to repeat
 - `gT`            n     Go to previous tab, can use `3gT` to repeat
-- `<LEADER>tc`    n     Creat the current buffer in new tab
+- `<LEADER>tt`    n     Go to next tab
+- `<LEADER>tT`    n     Go to preious tab
+- `<LEADER>tn`    n     Creat the current buffer in new tab
 - `<LEADER>tx`    n     Close the current tab
 - `<C-Left>`      ni    Go to the previous tab
 - `<C-Right>`     ni    Go to the next tab

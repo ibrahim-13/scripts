@@ -473,6 +473,9 @@ vim.g.loaded_netrwPlugin = 1
 -- optionally enable 24-bit colour
 vim.opt.termguicolors = true
 
+-- Exit terminal mode with Esc
+vim.keymap.set('t', '<Esc>', '<C-\\><C-n>', { desc = 'Terminal normal mode' })
+
 -- empty setup using defaults
 require("nvim-tree").setup()
 
@@ -555,8 +558,10 @@ vim.keymap.set('n', '<LEADER>fl', builtin.builtin, { desc = '[normal] Telescope 
 -- https://neovim.io/doc/user/tabpage.html
 
 -- Tabs
-vim.keymap.set('n', '<LEADER>tc', ':tab split<CR>', { desc = '[normal] Create new tab with current buffer' })
+vim.keymap.set('n', '<LEADER>tn', ':tab split<CR>', { desc = '[normal] Create new tab with current buffer' })
 vim.keymap.set('n', '<LEADER>tx', ':tabc<CR>', { desc = '[normal] Close current tab' })
+vim.keymap.set("n", "<LEADER>tt", "gt", { desc = "[normal] Go to next tab" })
+vim.keymap.set("n", "<LEADER>tT", "gT", { desc = "[normal] Go to previous tab" })
 vim.keymap.set({ 'n', 'i' }, '<C-Left>', '<ESC>:tabnext -1<CR>', { remap = false, desc = '[normal] Go to the previous tab' })
 vim.keymap.set({ 'n', 'i' }, '<C-Right>', '<ESC>:tabnext +1<CR>', { remap = false, desc = '[normal] Go to the next tab' })
 vim.keymap.set({ 'n', 'i' }, '<C-Up>', '<ESC>:tabm -1<CR>', { remap = false, desc = '[normal] Move current tab to left' })
