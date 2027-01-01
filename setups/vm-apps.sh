@@ -224,6 +224,11 @@ if prompt_confirmation "install node version manager?" $ARG_CONFIRM; then
     fi
 fi
 
+if prompt_confirmation "install pi (agent harness)?" $ARG_CONFIRM; then
+    print_info "installing pi"
+    $CMD_DLP https://pi.dev/install.sh | sh
+fi
+
 if prompt_confirmation "install claude cli?" $ARG_CONFIRM; then
     print_info "installing claude cli"
     $CMD_DLP https://claude.ai/install.sh | bash

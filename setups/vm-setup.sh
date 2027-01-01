@@ -126,38 +126,38 @@ if prompt_confirmation "update all system packages?" $ARG_CONFIRM; then
   print_info "packages updated"
 fi
 
-if prompt_confirmation "install xorg display server?" $ARG_CONFIRM; then
+if prompt_confirmation "setup display (xorg, awesomewm, xdm)?" $ARG_CONFIRM; then
   sudo dnf group install base-x
-  print_info "xorg display server installed"
+  sudo dnf install xorg-x11-xdm thunar thunar-archive-plugin engrampa xdg-user-dirs awesome desktop-file-utils xclip xinput xset
+
+  AWESOME_EXEC="exec awesome &> $HOME/awesomewm.log"
+  if [ -f "$HOME/.xsession" ] && line_exists "$AWESOME_EXEC" "$HOME/.xsession"; then
+    print_info "xsession already configured for awesome wm"
+  else
+    echo "$AWESOME_EXEC" >> $HOME/.xsession 2>&1
+    print_info "xsession configured to start awesome wm"
+  fi
+
+  print_info "setting graphical.target as default service"
+  sudo systemctl set-default graphical.target
+  print_info "setting xsession file as executable"
+  chmod +x "$HOME/.xsession"
+
+  print_info "display setup done"
 fi
 
-AWESOME_EXEC="exec awesome &> $HOME/awesomewm.log"
-if ! [ -f "$HOME/.xinitrc" ]; then
-  print_warn "$HOME/.xinitrc not found, xinit is not configured yet"
-fi
-if [ -f "$HOME/.xinitrc" ] && line_exists "$AWESOME_EXEC" "$HOME/.xinitrc"; then
-  print_info "xinit already configured for awesome wm"
-elif prompt_confirmation "set awesome wm for xinit?" $ARG_CONFIRM; then
-  echo "$AWESOME_EXEC" >> $HOME/.xinitrc 2>&1
-  print_info "xinit configured to start awesome wm"
+if prompt_confirmation "install xql driver for x11 (if xorg/x11 is installed)?" $ARG_CONFIRM; then
+  sudo dnf install xorg-x11-drv-qxl
 fi
 
-STARTX_EXEC='if [ -z "${DISPLAY:-}" ] && [ "$(tty)" = "/dev/tty1" ]; then exec startx; fi'
-if ! command_exists startx; then
-  print_warn "startx not found, xorg autostart will be skipped"
-elif ! [ -f "$HOME/.bashrc" ]; then
-  print_warn "$HOME/.bashrc not found, xorg autostart is not configured"
-elif ! [ -f "$HOME/.xinitrc" ] || ! line_exists "$AWESOME_EXEC" "$HOME/.xinitrc"; then
-  print_warn "xinit is not configured, it should be configured first"
-elif line_exists "$STARTX_EXEC" "$HOME/.bashrc"; then
-  print_info "bashrc already configured to start xorg display"
-elif prompt_confirmation "start xorg display on login (append to .bashrc)?" $ARG_CONFIRM; then
-  echo "$STARTX_EXEC" >> $HOME/.bashrc
-  print_info "bashrc configured to start xorg display"
+
+if prompt_confirmation "install git, wget, curl?" $ARG_CONFIRM; then
+  sudo dnf install git wget curl
+  print_info "user packages installed"
 fi
 
-if prompt_confirmation "install file manager, awesome wm, git, curl, rsync etc. packages?" $ARG_CONFIRM; then
-  sudo dnf install thunar thunar-archive-plugin engrampa xdg-user-dirs awesome desktop-file-utils git wget curl xclip xinput xset rsync
+if prompt_confirmation "install rsync?" $ARG_CONFIRM; then
+  sudo dnf install rsync
   print_info "user packages installed"
 fi
 
